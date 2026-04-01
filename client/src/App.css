@@ -1,0 +1,577 @@
+/* ===== MODERN APP STYLES ===== */
+
+/* App Container */
+.App {
+  min-height: 100vh;
+}
+
+/* ===== MODERN CARDS ===== */
+.stat-card {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 20px !important;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.stat-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+.stat-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stat-card:hover .stat-icon {
+  transform: scale(1.15) rotate(8deg);
+}
+
+/* ===== MODERN LOGIN ===== */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  animation: float 6s ease-in-out infinite;
+}
+
+.login-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 32px;
+  padding: 48px;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+  z-index: 1;
+}
+
+.login-input {
+  border-radius: 14px !important;
+  transition: all 0.3s ease;
+  background: #f8fafc;
+  border: 2px solid transparent;
+}
+
+.login-input:hover {
+  background: rgba(99, 102, 241, 0.04);
+  border-color: rgba(99, 102, 241, 0.2);
+}
+
+.login-input:focus-within {
+  background: white;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15) !important;
+}
+
+.login-button {
+  border-radius: 14px !important;
+  padding: 16px 32px !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  font-size: 1rem !important;
+  letter-spacing: 0.025em;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.login-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(99, 102, 241, 0.4);
+}
+
+/* ===== MODERN TABLES ===== */
+.table-modern {
+  border-radius: 20px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+.table-modern .MuiTableHead-root {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+}
+
+.table-modern .MuiTableRow-root {
+  transition: all 0.2s ease;
+}
+
+.table-modern .MuiTableRow-root:hover {
+  background: rgba(99, 102, 241, 0.04) !important;
+  transform: scale(1.01);
+}
+
+.table-modern .MuiTableCell-root {
+  border-bottom: 1px solid #f1f5f9;
+  padding: 16px 20px;
+}
+
+/* ===== MODERN DIALOGS ===== */
+.dialog-modern {
+  border-radius: 28px !important;
+  overflow: hidden;
+}
+
+.MuiDialog-paper {
+  border-radius: 28px !important;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25) !important;
+}
+
+.MuiDialogTitle-root {
+  padding: 28px 32px 20px !important;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.MuiDialogContent-root {
+  padding: 28px 32px !important;
+}
+
+.MuiDialogActions-root {
+  padding: 20px 32px 28px !important;
+  border-top: 1px solid #f1f5f9;
+}
+
+/* ===== MODERN DRAWER ===== */
+.drawer-modern .MuiDrawer-paper {
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%) !important;
+  border-right: none !important;
+}
+
+.drawer-modern .MuiDrawer-paper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.1) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.drawer-modern .MuiListItemButton-root {
+  border-radius: 14px !important;
+  margin: 6px 16px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.drawer-modern .MuiListItemButton-root:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  transform: translateX(8px);
+}
+
+.drawer-modern .MuiListItemButton-root.Mui-selected {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.3) 0%, rgba(139, 92, 246, 0.3) 100%) !important;
+}
+
+.drawer-modern .MuiListItemButton-root.Mui-selected::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 60%;
+  background: linear-gradient(180deg, #6366f1 0%, #8b5cf6 100%);
+  border-radius: 0 4px 4px 0;
+}
+
+/* ===== MODERN APPBAR ===== */
+.appbar-modern {
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(20px) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* ===== MODERN CHIPS ===== */
+.chip-modern {
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  padding: 4px 12px !important;
+}
+
+.badge-modern {
+  border-radius: 10px !important;
+  padding: 8px 16px !important;
+  font-weight: 600 !important;
+}
+
+/* ===== PAGE TRANSITIONS ===== */
+.page-container {
+  animation: pageFadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ===== PAGE TITLE ===== */
+.page-title {
+  font-weight: 800;
+  background: linear-gradient(135deg, #1e293b 0%, #475569 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.025em;
+}
+
+/* ===== MODERN BUTTONS ===== */
+.MuiButton-root {
+  border-radius: 12px !important;
+  text-transform: none !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.025em !important;
+  padding: 12px 24px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.MuiButton-contained {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1) !important;
+}
+
+.MuiButton-contained:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+}
+
+.MuiButton-outlined {
+  border-width: 2px !important;
+}
+
+.MuiButton-outlined:hover {
+  transform: translateY(-2px);
+}
+
+/* ===== MODERN CARDS ===== */
+.MuiCard-root {
+  border-radius: 20px !important;
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 2px 4px -1px rgba(0, 0, 0, 0.03),
+    0 0 0 1px rgba(0, 0, 0, 0.05) !important;
+  overflow: hidden;
+}
+
+.MuiCard-root:hover {
+  box-shadow: 
+    0 20px 40px -12px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* ===== MODERN TEXT FIELDS ===== */
+.MuiTextField-root .MuiOutlinedInput-root {
+  border-radius: 14px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.MuiTextField-root .MuiOutlinedInput-root:hover {
+  background: rgba(99, 102, 241, 0.02);
+}
+
+.MuiTextField-root .MuiOutlinedInput-root.Mui-focused {
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15) !important;
+}
+
+.MuiFormLabel-root {
+  font-weight: 500 !important;
+}
+
+.MuiOutlinedInput-notchedOutline {
+  border-color: #e5e7eb !important;
+}
+
+/* ===== MODERN PAPER ===== */
+.MuiPaper-root {
+  border-radius: 20px !important;
+}
+
+/* ===== MODERN TABLE ===== */
+.MuiTableCell-head {
+  font-weight: 700 !important;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%) !important;
+  border-bottom: 2px solid #e2e8f0 !important;
+}
+
+.MuiTableCell-body {
+  border-bottom: 1px solid #f1f5f9 !important;
+}
+
+.MuiTableRow-root:hover {
+  background: rgba(99, 102, 241, 0.03) !important;
+}
+
+/* ===== MODERN ALERT ===== */
+.MuiAlert-root {
+  border-radius: 16px !important;
+  font-weight: 500 !important;
+}
+
+.MuiAlert-standardSuccess {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%) !important;
+  border: 1px solid #86efac !important;
+}
+
+.MuiAlert-standardWarning {
+  background: linear-gradient(135deg, #fefce8 0%, #fef9c3 100%) !important;
+  border: 1px solid #fde047 !important;
+}
+
+.MuiAlert-standardError {
+  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%) !important;
+  border: 1px solid #fca5a5 !important;
+}
+
+.MuiAlert-standardInfo {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%) !important;
+  border: 1px solid #93c5fd !important;
+}
+
+/* ===== MODERN SELECT ===== */
+.MuiSelect-select {
+  border-radius: 14px !important;
+}
+
+/* ===== MODERN MENU ===== */
+.MuiMenu-paper {
+  border-radius: 16px !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15) !important;
+  border: 1px solid #f1f5f9 !important;
+}
+
+.MuiMenuItem-root {
+  border-radius: 10px !important;
+  margin: 4px 8px !important;
+  transition: all 0.2s ease !important;
+}
+
+.MuiMenuItem-root:hover {
+  background: rgba(99, 102, 241, 0.08) !important;
+}
+
+/* ===== MODERN ICON BUTTON ===== */
+.MuiIconButton-root {
+  border-radius: 12px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.MuiIconButton-root:hover {
+  background: rgba(99, 102, 241, 0.1) !important;
+  transform: scale(1.1);
+}
+
+/* ===== MODERN CHIP ===== */
+.MuiChip-root {
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+}
+
+/* ===== MODERN TABS ===== */
+.MuiTabs-indicator {
+  border-radius: 4px !important;
+  height: 3px !important;
+}
+
+.MuiTab-root {
+  text-transform: none !important;
+  font-weight: 600 !important;
+  font-size: 0.9375rem !important;
+  min-width: 120px !important;
+  border-radius: 12px 12px 0 0 !important;
+  transition: all 0.3s ease !important;
+}
+
+.MuiTab-root:hover {
+  background: rgba(99, 102, 241, 0.05) !important;
+}
+
+.MuiTab-root.Mui-selected {
+  color: #6366f1 !important;
+  background: rgba(99, 102, 241, 0.08) !important;
+}
+
+/* ===== MODERN ACCORDION ===== */
+.MuiAccordion-root {
+  border-radius: 16px !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+  overflow: hidden;
+}
+
+.MuiAccordion-root::before {
+  display: none !important;
+}
+
+.MuiAccordionSummary-root {
+  padding: 20px 24px !important;
+  transition: all 0.3s ease !important;
+}
+
+.MuiAccordionSummary-root:hover {
+  background: rgba(99, 102, 241, 0.03) !important;
+}
+
+.MuiAccordionDetails-root {
+  padding: 0 24px 20px !important;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #94a3b8 0%, #64748b 100%);
+  border-radius: 5px;
+  border: 2px solid #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #64748b 0%, #475569 100%);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.loading-shimmer {
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.ripple-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-effect::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100px;
+  height: 100px;
+  margin-left: -50px;
+  margin-top: -50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  animation: ripple 0.6s ease-out;
+  pointer-events: none;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .stat-card {
+    border-radius: 16px !important;
+  }
+  
+  .login-card {
+    padding: 32px 24px;
+    border-radius: 24px;
+  }
+  
+  .table-modern {
+    border-radius: 16px !important;
+  }
+  
+  .MuiDialog-paper {
+    border-radius: 24px !important;
+    margin: 16px !important;
+    max-width: calc(100% - 32px) !important;
+  }
+}
+
+/* ===== GRADIENT BACKGROUNDS ===== */
+.bg-gradient-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+}
+
+.bg-gradient-success {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.bg-gradient-warning {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+.bg-gradient-error {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.bg-gradient-info {
+  background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+}
+
+/* ===== HOVER EFFECTS ===== */
+.hover-float {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-float:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.hover-glow {
+  transition: all 0.3s ease;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 30px rgba(99, 102, 241, 0.4);
+}
+
+.hover-rotate {
+  transition: all 0.3s ease;
+}
+
+.hover-rotate:hover {
+  transform: rotate(5deg) scale(1.05);
+}

@@ -1,0 +1,91 @@
+# ============================================================
+# docker-compose.yml — Gestion Stock (Parfumerie)
+# Compatible avec docker compose V2 (plugin)
+# ============================================================
+
+services:
+
+  # ─── Base de données MySQL 8 ──────────────────────────────
+  mysql:
+    image: mysql:8.0
+    container_name: gestion_stock_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-RootPass2025!}
+      MYSQL_DATABASE:      ${DB_NAME:-gestion_stock}
+      MYSQL_USER:          ${DB_USER:-stock_user}
+      MYSQL_PASSWORD:      ${DB_PASSWORD:-StockPass2025!}
+      # Force UTF-8 pour les accents (parfums, crèmes, etc.)
+      MYSQL_INITDB_SKIP_TZINFO: 1
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --authentication_policy=mysql_native_password
+    ports:
+      - "3308:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./gestion_stock.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "--password=${MYSQL_ROOT_PASSWORD:-RootPass2025!}"]
+      interval: 10s
+      timeout: 10s # Augmenté
+      retries: 20  # Augmenté (20 essais * 10s = plus de 3 minutes de patience)
+      start_period: 120s # On lui laisse 2 minutes avant de commencer à le juger
+    networks:
+      - gestion_stock_net
+
+  # ─── Backend Node.js / Express ────────────────────────────
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: gestion_stock_server
+    restart: unless-stopped
+    environment:
+      DB_HOST:     mysql
+      DB_PORT:     3306
+      DB_USER:     ${DB_USER:-stock_user}
+      DB_PASSWORD: ${DB_PASSWORD:-StockPass2025!}
+      DB_NAME:     ${DB_NAME:-gestion_stock}
+      JWT_SECRET:  ${JWT_SECRET:-PaRfUmErIe_S3cr3t_JWT_2025_ChAngeMoI!}
+      TVA_RATE:    ${TVA_RATE:-0.1925}
+      PORT:        5000
+      NODE_ENV:    production
+      CLIENT_URL:  http://localhost:3000
+    ports:
+      - "5000:5000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - gestion_stock_net
+
+  # ─── Frontend React + Nginx ───────────────────────────────
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+      args:
+        # Cette URL est vue par le NAVIGATEUR (pas le conteneur)
+        # Doit pointer vers localhost car c'est le PC de l'utilisateur
+        REACT_APP_API_URL: http://localhost:5000/api
+    container_name: gestion_stock_client
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    # ✅ CORRIGÉ : dépend juste du démarrage du serveur, pas du healthcheck
+    # (le build React peut prendre du temps, on n'attend pas le healthcheck)
+    depends_on:
+      - server
+    networks:
+      - gestion_stock_net
+
+volumes:
+  mysql_data:
+    name: gestion_stock_mysql_data
+
+networks:
+  gestion_stock_net:
+    name: gestion_stock_network
+    driver: bridge

@@ -1,0 +1,19 @@
+{
+  "name": "gestion-stock",
+  "version": "1.0.0",
+  "description": "Application de gestion de stock pour parfumerie",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "dev:full": "concurrently --kill-others-on-fail \"npm run server\" \"npm run client\"",
+    "client": "cd client && npm start",
+    "server": "cd server && npm start",
+    "install:all": "npm install && cd server && npm install && cd ../client && npm install && cd ..",
+    "migrate": "cd server && npm run migrate",
+    "seed": "cd server && npm run seed",
+    "setup": "npm run install:all && npm run migrate && npm run seed",
+    "start": "npm run server"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
